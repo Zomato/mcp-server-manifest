@@ -72,6 +72,18 @@ Add this to your `mcp.json` file.
 }
 ```
 
+### Authentication troubleshooting
+
+Adding the server configuration does not complete authentication. Finish your client's browser-based OAuth login before using Zomato MCP tools.
+
+- **`401` / `Authentication required` from the MCP endpoint:** The request is unauthenticated. Complete the client's OAuth login first. This is different from an error returned while verifying an OTP on the consent page.
+- **`failed to valid OTP` / `invalid request data` on the consent page:** These exact OTP verification errors are reported in [issue #64](https://github.com/Zomato/mcp-server-manifest/issues/64). The report does not establish a confirmed cause or workaround. Check the issue for updates; the message alone does not establish that the entered OTP was incorrect.
+- **OAuth callback fails or times out:** Check your client's redirect URI against the whitelist in the Installation Guide above. Localhost redirect URIs are not on that list; see the [restriction discussed in issue #33](https://github.com/Zomato/mcp-server-manifest/issues/33#issuecomment-3548165443). Use an approved redirect URI through its intended client, or contact the Zomato team to request support for your client. A timeout means the client did not receive the callback; it does not identify the cause of an earlier OTP error.
+
+For personal developer-access requests, use the form in [MCP Developer Access](#mcp-developer-access). Access approval and redirect URI support are separate from diagnosing an OTP verification error.
+
+When reporting a persistent authentication failure, include the client name and version, exact error text, and the step that failed (OTP verification or OAuth callback). Do not include OTPs, tokens, phone numbers, or full authorization URLs.
+
 ## Example Prompts
 
 Get started with these example prompts to explore what the Zomato MCP server can do:
